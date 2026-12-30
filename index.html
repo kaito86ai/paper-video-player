@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="論文TV" />
+  <title>ずんだもん論文TV - PiP & バックグラウンド再生</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --card: #151c2f;
+      --card-hi: #1f2b48;
+      --border: #2c3b60;
+      --zunda: #58d66e;
+      --amber: #ffab2e;
+      --cyan: #38bdf8;
+      --text: #f3f6ff;
+      --muted: #98a6c8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top, 12px) 12px calc(env(safe-area-inset-bottom, 20px) + 24px);
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "BIZ UDPGothic", sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 4px;
+    }
+    .brand { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--zunda); display: inline-block; }
+    select.ep-select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px; font-size: 13px; font-weight: 600; max-width: 56%;
+    }
+    .tip-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #cfe9ff;
+      margin-bottom: 10px;
+    }
+    .tip-banner b { color: #fff; }
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: block;
+    }
+    .radio-box {
+      display: none;
+      padding: 20px 16px;
+      text-align: center;
+      background: linear-gradient(145deg, #162238, #101728);
+    }
+    .radio-box.active { display: block; }
+    .radio-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(88, 214, 110, 0.18); color: var(--zunda);
+      font-size: 12px; font-weight: 700; margin-bottom: 8px;
+    }
+    .radio-now { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #fff; }
+    audio { width: 100%; }
+    .controls-area { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .ep-title { font-size: 16px; font-weight: 800; margin: 0; }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 9px;
+    }
+    button.act-btn {
+      appearance: none; border: none; border-radius: 13px;
+      padding: 13px 10px; font-size: 14px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    button.act-btn:active { transform: scale(0.97); }
+    .btn-pip {
+      background: var(--zunda);
+      color: #0b1510;
+      box-shadow: 0 4px 14px rgba(88, 214, 110, 0.32);
+    }
+    .btn-radio {
+      background: var(--card-hi);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-radio.on {
+      background: var(--amber);
+      color: #1a1204;
+      border-color: var(--amber);
+    }
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-sub {
+      background: #1a233a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .status-msg { font-size: 12px; color: var(--zunda); min-height: 16px; text-align: center; }
+    .chapters-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-size: 14px; font-weight: 800;
+    }
+    .telegraph-link {
+      color: var(--cyan); font-size: 12px; text-decoration: none; font-weight: 700;
+    }
+    .ch-list { display: flex; flex-direction: column; gap: 6px; }
+    .ch-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px; border-radius: 11px; background: #101626;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .ch-item.active {
+      background: var(--card-hi);
+      border-color: var(--zunda);
+    }
+    .ch-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .ch-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700; color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12); padding: 3px 7px; border-radius: 7px; flex-shrink: 0;
+    }
+    .ch-label {
+      font-size: 13px; font-weight: 600; color: var(--text);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .ch-open {
+      flex-shrink: 0; font-size: 11px; font-weight: 700;
+      color: var(--muted); text-decoration: none;
+      padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: #172036;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand"><span class="brand-dot"></span>ずんだもん論文TV</div>
+      <select id="epSelect" class="ep-select" aria-label="エピソード選択"></select>
+    </div>
+
+    <div class="tip-banner">
+      💡 <b>iPhoneで返信・ゲームしながら見るコツ:</b> Discord内で開いた場合は右下の<b>「🧭 Safariで開く」</b>を押してから<b>「小窓(PiP)で再生」</b>をタップすると、Discord返信中もゲーム中もずっと小窓・裏再生で流れます！
+    </div>
+
+    <div class="player-card">
+      <video id="vid" playsinline webkit-playsinline controls preload="metadata"></video>
+      <div id="radioBox" class="radio-box">
+        <div class="radio-badge">🎧 音声ラジオモード（ロック画面・省電力・裏再生対応）</div>
+        <div id="radioNow" class="radio-now">読み込み中...</div>
+        <audio id="aud" controls preload="metadata"></audio>
+      </div>
+
+      <div class="controls-area">
+        <h1 id="epTitle" class="ep-title">読み込み中...</h1>
+        <div class="btn-grid">
+          <button id="pipBtn" class="act-btn btn-pip" type="button">📺 小窓(PiP)で再生</button>
+          <button id="radioBtn" class="act-btn btn-radio" type="button">🎧 音声のみ裏再生</button>
+        </div>
+        <div class="nav-row">
+          <button id="prevChBtn" class="btn-sub" type="button">⏮ 前の論文</button>
+          <button id="back15Btn" class="btn-sub" type="button">↺ 10秒戻す</button>
+          <button id="nextChBtn" class="btn-sub" type="button">次の論文 ⏭</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+    </div>
+
+    <div class="chapters-card">
+      <div class="sec-head">
+        <span>⏱ チャプター目次（タップで移動）</span>
+        <a id="tgLink" class="telegraph-link" href="#" target="_blank" rel="noopener" style="display:none;">📖 全文要約ページ ↗</a>
+      </div>
+      <div id="chList" class="ch-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const vid = document.getElementById('vid');
+    const aud = document.getElementById('aud');
+    const radioBox = document.getElementById('radioBox');
+    const radioNow = document.getElementById('radioNow');
+    const pipBtn = document.getElementById('pipBtn');
+    const radioBtn = document.getElementById('radioBtn');
+    const epSelect = document.getElementById('epSelect');
+    const epTitle = document.getElementById('epTitle');
+    const chList = document.getElementById('chList');
+    const tgLink = document.getElementById('tgLink');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let episodes = [];
+    let currentEp = null;
+    let isRadioMode = false;
+    let currentChapterIdx = 0;
+
+    function activePlayer() {
+      return isRadioMode ? aud : vid;
+    }
+
+    function mmssToSec(mmss) {
+      const parts = String(mmss || '0:0').split(':').map(Number);
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return 0;
+    }
+
+    function showStatus(msg) {
+      statusMsg.textContent = msg;
+      setTimeout(() => { if (statusMsg.textContent === msg) statusMsg.textContent = ''; }, 4500);
+    }
+
+    function updateMediaSession(chLabel) {
+      if (!('mediaSession' in navigator) || !currentEp) return;
+      const artwork = currentEp.cover_url ? [{ src: currentEp.cover_url, sizes: '1280x720', type: 'image/png' }] : [];
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: chLabel || currentEp.title,
+        artist: 'ずんだもん × 四国めたん',
+        album: currentEp.title,
+        artwork: artwork
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', () => jumpRelativeChapter(-1));
+      navigator.mediaSession.setActionHandler('nexttrack', () => jumpRelativeChapter(1));
+      navigator.mediaSession.setActionHandler('seekbackward', () => { activePlayer().currentTime = Math.max(0, activePlayer().currentTime - 10); });
+      navigator.mediaSession.setActionHandler('seekforward', () => { activePlayer().currentTime = activePlayer().currentTime + 15; });
+    }
+
+    function jumpToChapter(idx, autoPlay = true) {
+      if (!currentEp || !currentEp.chapters || !currentEp.chapters[idx]) return;
+      currentChapterIdx = idx;
+      const ch = currentEp.chapters[idx];
+      const p = activePlayer();
+      p.currentTime = ch.sec;
+      if (autoPlay) p.play().catch(() => {});
+      highlightActiveChapter(ch.sec);
+    }
+
+    function jumpRelativeChapter(delta) {
+      if (!currentEp || !currentEp.chapters) return;
+      const next = Math.max(0, Math.min(currentEp.chapters.length - 1, currentChapterIdx + delta));
+      jumpToChapter(next, true);
+    }
+
+    function highlightActiveChapter(t) {
+      if (!currentEp || !currentEp.chapters) return;
+      let idx = 0;
+      for (let i = 0; i < currentEp.chapters.length; i++) {
+        if (t + 0.35 >= currentEp.chapters[i].sec) idx = i;
+      }
+      currentChapterIdx = idx;
+      const rows = chList.querySelectorAll('.ch-item');
+      rows.forEach((el, i) => el.classList.toggle('active', i === idx));
+      const ch = currentEp.chapters[idx];
+      if (ch) {
+        radioNow.textContent = ch.label;
+        updateMediaSession(ch.label);
+      }
+    }
+
+    function loadEpisode(ep) {
+      currentEp = ep;
+      epTitle.textContent = ep.title;
+      vid.src = ep.video_url;
+      if (ep.cover_url) vid.poster = ep.cover_url;
+      aud.src = ep.audio_url || ep.video_url;
+
+      if (ep.telegraph_url) {
+        tgLink.href = ep.telegraph_url;
+        tgLink.style.display = 'inline';
+      } else {
+        tgLink.style.display = 'none';
+      }
+
+      chList.innerHTML = '';
+      (ep.chapters || []).forEach((ch, idx) => {
+        ch.sec = mmssToSec(ch.time);
+        const row = document.createElement('div');
+        row.className = 'ch-item' + (idx === 0 ? ' active' : '');
+        const left = document.createElement('div');
+        left.className = 'ch-left';
+        left.innerHTML = `<span class="ch-time">${ch.time}</span><span class="ch-label"></span>`;
+        left.querySelector('.ch-label').textContent = ch.label;
+        row.appendChild(left);
+
+        if (ch.paper_url) {
+          const a = document.createElement('a');
+          a.className = 'ch-open';
+          a.href = ch.paper_url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = '論文 ↗';
+          a.addEventListener('click', (e) => e.stopPropagation());
+          row.appendChild(a);
+        }
+        row.addEventListener('click', () => jumpToChapter(idx, true));
+        chList.appendChild(row);
+      });
+      updateMediaSession(ep.title);
+    }
+
+    // One-tap iPhone Safari & Standard PiP Launcher
+    pipBtn.addEventListener('click', async () => {
+      try {
+        if (isRadioMode) {
+          toggleRadioMode(false);
+        }
+        if (vid.paused) {
+          await vid.play();
+        }
+        if (vid.webkitSupportsPresentationMode && typeof vid.webkitSetPresentationMode === 'function') {
+          const cur = vid.webkitPresentationMode;
+          vid.webkitSetPresentationMode(cur === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
+          showStatus('小窓(PiP)モードを開始しました！他アプリやゲームを開いても再生が続きます');
+        } else if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (vid.requestPictureInPicture) {
+          await vid.requestPictureInPicture();
+          showStatus('小窓(PiP)モードを開始しました！');
+        } else {
+          showStatus('動画右下のPiPアイコン、またはSafariで開いてお試しください');
+        }
+      } catch (err) {
+        showStatus('一度動画の再生ボタンを押してからもう一度「小窓(PiP)」をタップしてください');
+      }
+    });
+
+    function toggleRadioMode(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !isRadioMode;
+      if (next === isRadioMode) return;
+      const prevPlayer = activePlayer();
+      const t = prevPlayer.currentTime || 0;
+      const wasPlaying = !prevPlayer.paused;
+      prevPlayer.pause();
+
+      isRadioMode = next;
+      vid.style.display = isRadioMode ? 'none' : 'block';
+      radioBox.classList.toggle('active', isRadioMode);
+      radioBtn.classList.toggle('on', isRadioMode);
+      radioBtn.textContent = isRadioMode ? '🎬 動画モードに戻す' : '🎧 音声のみ裏再生';
+
+      const newPlayer = activePlayer();
+      newPlayer.currentTime = t;
+      if (wasPlaying || isRadioMode) {
+        newPlayer.play().catch(() => {});
+      }
+      showStatus(isRadioMode ? '音声ラジオモードに切替！画面ロック中やゲーム中も省電力で流れます' : '動画モードに戻しました');
+    }
+
+    radioBtn.addEventListener('click', () => toggleRadioMode());
+    document.getElementById('prevChBtn').addEventListener('click', () => jumpRelativeChapter(-1));
+    document.getElementById('nextChBtn').addEventListener('click', () => jumpRelativeChapter(1));
+    document.getElementById('back15Btn').addEventListener('click', () => {
+      const p = activePlayer();
+      p.currentTime = Math.max(0, p.currentTime - 10);
+    });
+
+    vid.addEventListener('timeupdate', () => { if (!isRadioMode) highlightActiveChapter(vid.currentTime); });
+    aud.addEventListener('timeupdate', () => { if (isRadioMode) highlightActiveChapter(aud.currentTime); });
+
+    epSelect.addEventListener('change', () => {
+      const found = episodes.find(e => e.id === epSelect.value);
+      if (found) loadEpisode(found);
+    });
+
+    async function init() {
+      try {
+        const res = await fetch('episodes.json?t=' + Date.now());
+        const data = await res.json();
+        episodes = data.episodes || [];
+        if (!episodes.length) {
+          epTitle.textContent = 'まだエピソードがありません';
+          return;
+        }
+        const params = new URLSearchParams(location.search);
+        const targetId = params.get('ep');
+        epSelect.innerHTML = '';
+        episodes.forEach(ep => {
+          const opt = document.createElement('option');
+          opt.value = ep.id;
+          opt.textContent = `${ep.date} (${ep.paper_count}本)`;
+          epSelect.appendChild(opt);
+        });
+        const chosen = episodes.find(e => e.id === targetId) || episodes[0];
+        epSelect.value = chosen.id;
+        loadEpisode(chosen);
+      } catch (e) {
+        epTitle.textContent = 'エピソード情報の読み込みに失敗しました';
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

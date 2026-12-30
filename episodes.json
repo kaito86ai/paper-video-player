@@ -1,0 +1,122 @@
+{
+  "episodes": [
+    {
+      "id": "20261230_114256",
+      "date": "2026-12-30",
+      "title": "ずんだもんAI・科学論文まとめ (2026-12-30)",
+      "paper_count": 18,
+      "duration_sec": 560.0,
+      "video_url": "episodes/ep_20261230_114256.mp4",
+      "audio_url": "episodes/ep_20261230_114256.m4a",
+      "cover_url": "episodes/ep_20261230_114256.png",
+      "telegraph_url": "https://telegra.ph/ずんだもんAI科学論文まとめ-2026-12-30-12-12-30",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "オープニング・本日のラインナップ",
+          "paper_url": ""
+        },
+        {
+          "time": "00:11",
+          "label": "🔥[1/18] LLaDA3.0-Live: リアルタイム全二重でのリスニング、ス…",
+          "paper_url": "https://huggingface.co/papers/2612.44721"
+        },
+        {
+          "time": "01:14",
+          "label": "🔥[2/18] 一緒に先を見て、ローカルで行動: マルチロボット操作のための共有予…",
+          "paper_url": "https://huggingface.co/papers/2612.45387"
+        },
+        {
+          "time": "02:12",
+          "label": "🔥[3/18] TerraWeld: 不完全に生成されたビューからの永続的な 3D…",
+          "paper_url": "https://huggingface.co/papers/2612.42213"
+        },
+        {
+          "time": "03:00",
+          "label": "🔥[4/18] リアルタイム コンピュータは非対称セルフプレイを備えたエージェント…",
+          "paper_url": "https://huggingface.co/papers/2612.41976"
+        },
+        {
+          "time": "03:49",
+          "label": "🔥[5/18] FileMem: 個人ファイルを適切な詳細レベルで記憶する",
+          "paper_url": "https://huggingface.co/papers/2612.42665"
+        },
+        {
+          "time": "04:42",
+          "label": "⚡ 後半：15秒フラッシュ速報コーナー",
+          "paper_url": ""
+        },
+        {
+          "time": "04:50",
+          "label": "⚡[6/18] Code2Pref: マルチモーダル設定を構築するためのインターフ…",
+          "paper_url": "https://huggingface.co/papers/2612.45136"
+        },
+        {
+          "time": "05:11",
+          "label": "⚡[7/18] Basil 1B: リソース効率の高いトレーニングによる推論拡散言…",
+          "paper_url": "https://huggingface.co/papers/2612.37545"
+        },
+        {
+          "time": "05:38",
+          "label": "⚡[8/18] C2A-Kernel-Bench: CUDA から Ascend …",
+          "paper_url": "https://huggingface.co/papers/2612.44332"
+        },
+        {
+          "time": "05:58",
+          "label": "⚡[9/18] 推論言語モデル: 青写真",
+          "paper_url": "https://arxiv.org/abs/2501.11223"
+        },
+        {
+          "time": "06:17",
+          "label": "⚡[10/18] 大規模言語モデルのエージェント推論に関する調査: 再帰的自己改善型…",
+          "paper_url": "https://openreview.net/forum?id=2HIxxXIq2u"
+        },
+        {
+          "time": "06:39",
+          "label": "⚡[11/18] EmbleMR: 複合現実における現実世界のオブジェクトとの視線ジ…",
+          "paper_url": "https://arxiv.org/abs/2612.45946v1"
+        },
+        {
+          "time": "06:56",
+          "label": "⚡[12/18] 正規化されたトークン埋め込みを再注入すると、高い学習率でトランスフ…",
+          "paper_url": "https://arxiv.org/abs/2612.45945v1"
+        },
+        {
+          "time": "07:16",
+          "label": "⚡[13/18] ニューラル フローと演算子分割による最新のニューラル ネットワーク…",
+          "paper_url": "https://arxiv.org/abs/2612.45944v1"
+        },
+        {
+          "time": "07:41",
+          "label": "⚡[14/18] MemGist: 大規模言語モデルの自律ハイブリッド メモリに向けて",
+          "paper_url": "https://arxiv.org/abs/2612.45943v1"
+        },
+        {
+          "time": "08:00",
+          "label": "⚡[15/18] LLM ガードレールが正しい決定を覆すのはなぜですか?後期層エラー…",
+          "paper_url": "https://arxiv.org/abs/2612.45942v1"
+        },
+        {
+          "time": "08:22",
+          "label": "⚡[16/18] ループは本当に推論 LLM の思考連鎖の長さを短縮しますか?",
+          "paper_url": "https://arxiv.org/abs/2612.45939v1"
+        },
+        {
+          "time": "08:42",
+          "label": "⚡[17/18] ユーザー シミュレーションにおける閉世界の誤謬: チャットのみの評…",
+          "paper_url": "https://arxiv.org/abs/2612.45938v1"
+        },
+        {
+          "time": "08:54",
+          "label": "⚡[18/18] 監視としてのスクリーニングテーブル: 最新の反応ベンチマークとデー…",
+          "paper_url": "https://arxiv.org/abs/2612.45937v1"
+        },
+        {
+          "time": "09:12",
+          "label": "エンディング",
+          "paper_url": ""
+        }
+      ]
+    }
+  ]
+}
